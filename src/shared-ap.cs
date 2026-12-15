@@ -34,7 +34,7 @@ public sealed class PartyWideApSettings {
 
 [FhLoad(FhGameId.FFX)]
 public unsafe sealed class PartyWideApModule : FhModule {
-    public static readonly PartyWideApSettings _settings = new();
+    internal static readonly PartyWideApSettings settings = new();
 
     public override bool init(FhModContext mod_context, FileStream global_state_file) {
         return FFX.FhCall.MsApUp.hook(this, h_MsApUp);
@@ -83,8 +83,8 @@ public unsafe sealed class PartyWideApModule : FhModule {
 
         string encounter = Marshal.PtrToStringAnsi((nint)(&Globals.Battle.btl->field_name))!;
 
-        if (!_settings.enable.get()
-         || ply_id < 8 && !_settings.character_toggles[ply_id].get()
+        if (!settings.enable.get()
+         || ply_id < 8 && !settings.character_toggles[ply_id].get()
          || restricted_encounters.Contains(encounter)
         ) {
             return FFX.FhCall.MsApUp.chain_from(h_MsApUp).fnptr!(ply_id, ply, ap_to_gain, param_4);
@@ -103,7 +103,7 @@ public unsafe sealed class PartyWideApModule : FhModule {
             Globals.Battle.reward_data->shared_ap[ply_id] = true;
         }
         a_abi = ply->ram.auto_ability_effects;
-        ap = (a_abi.has_no_ap && !_settings.bypass_no_ap.get()) ? 0 : ap_to_gain;
+        ap = (a_abi.has_no_ap && !settings.bypass_no_ap.get()) ? 0 : ap_to_gain;
         if (ply->stat_death == 0) {
             gil_mult = 2;
             if (a_abi.has_gillionaire) {
