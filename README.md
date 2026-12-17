@@ -1,4 +1,4 @@
-## Extras, Fixes and Patches for Fahrenheit
+## Extra Fixes and Patches for Fahrenheit
 
 An assortment of optional, but highly recommended fixes and patches for the Final Fantasy X/X-2 HD Remasters.
 
