@@ -75,6 +75,9 @@ public unsafe sealed class PartyWideApModule : FhModule {
         "mtgz01_10", // Biran & Yenke
     ];
 
+    /// <summary>
+    ///     Allows all party members to receive AP, regardless of participation or status.
+    /// </summary>
     uint h_MsApUp(int ply_id, Chr* ply, int ap_to_gain, uint param_4) {
         int ap;
         uint limited_ap;
@@ -93,7 +96,6 @@ public unsafe sealed class PartyWideApModule : FhModule {
         // If not in party, or escaped
         if (!Globals.save_data->ply_saves[ply_id].join
          || !Globals.save_data->ply_saves[ply_id].joined
-         ||  ply->stat_escape_flag != false
         ) {
             return param_4;
         }
