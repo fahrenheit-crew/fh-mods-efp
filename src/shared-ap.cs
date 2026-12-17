@@ -44,7 +44,7 @@ public unsafe sealed class PartyWideApModule : FhModule {
         "bsil07_50", // Proficiency Tutorial (Tidus & Wakka)
         "bsil07_51", // Element Tutorial
         "bsil04_00", // Kimahri
-        "slik02_01", // Sinspawn Euchilles
+        "slik02_01", // Sinspawn Echuilles
         "klyt00_50", // Sinspawn Geneaux
         "lchb02_00", // Worker Machina
         "lchb03_00", // Worker Machina

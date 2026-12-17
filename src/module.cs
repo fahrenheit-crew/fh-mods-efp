@@ -9,11 +9,11 @@ public class EfpSettings : FhSettingProvider<EfpModule> {
     protected override IEnumerable<FhSetting> get() {
         return [
             new FhSettingsCategory("fixes", [
-                PartyWideApModule.settings.get_settings(),
                 //patches.overdrive_cost.get_settings(),
                 // Add your patches here like so: `patches.patch_name.get_settings()`
             ]),
             new FhSettingsCategory("patches", [
+                PartyWideApModule.settings.get_settings(),
                 // Add your patches here like so: `patches.patch_name.get_settings()`
             ]),
         ];
