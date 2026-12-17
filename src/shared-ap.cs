@@ -93,7 +93,7 @@ public unsafe sealed class PartyWideApModule : FhModule {
             return FFX.FhCall.MsApUp.chain_from(h_MsApUp).fnptr!(ply_id, ply, ap_to_gain, param_4);
         }
 
-        // If not in party, or escaped
+        // If not in party, return early
         if (!Globals.save_data->ply_saves[ply_id].join
          || !Globals.save_data->ply_saves[ply_id].joined
         ) {
