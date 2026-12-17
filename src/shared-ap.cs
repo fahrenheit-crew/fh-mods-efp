@@ -12,7 +12,7 @@ namespace Fahrenheit.Mods.EFP;
 [FhLoad(FhGameId.FFX)]
 public unsafe sealed class PartyWideApModule : FhModule {
     internal sealed class PartyWideApSettings {
-        public readonly FhSettingToggle enable       = new("enable",       true);
+        public readonly FhSettingToggle enable       = new("enable",       false);
         public readonly FhSettingToggle bypass_no_ap = new("bypass_no_ap", false);
 
         public readonly FhSetting[] character_toggles = [
