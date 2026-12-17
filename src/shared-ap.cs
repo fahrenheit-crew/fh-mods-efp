@@ -6,34 +6,35 @@
 namespace Fahrenheit.Mods.EFP;
 
 /// <summary>
-///     Provides AP to the entire party.
+///     Allows all party members to receive AP, regardless of participation.
+///     Characters will not receive AP if they are Dead, Petrified, or Ejected.
 /// </summary>
-public sealed class PartyWideApSettings {
-    public readonly FhSettingToggle enable       = new("enable",       true);
-    public readonly FhSettingToggle bypass_no_ap = new("bypass_no_ap", false);
-
-    public readonly FhSettingToggle[] character_toggles = [
-        new("tidus",   true),
-        new("yuna",    true),
-        new("auron",   true),
-        new("kimahri", true),
-        new("wakka",   true),
-        new("lulu",    true),
-        new("rikku",   true),
-        new("seymour", true),
-    ];
-
-    public FhSetting get_settings() {
-        return new FhSettingsCategory("party_wide_ap", [
-            enable,
-            bypass_no_ap,
-            new FhSettingsCategory("characters", character_toggles),
-        ]);
-    }
-}
-
 [FhLoad(FhGameId.FFX)]
 public unsafe sealed class PartyWideApModule : FhModule {
+    internal sealed class PartyWideApSettings {
+        public readonly FhSettingToggle enable       = new("enable",       true);
+        public readonly FhSettingToggle bypass_no_ap = new("bypass_no_ap", false);
+
+        public readonly FhSetting[] character_toggles = [
+            new FhSettingToggle("tidus",   true),
+            new FhSettingToggle("yuna",    true),
+            new FhSettingToggle("auron",   true),
+            new FhSettingToggle("kimahri", true),
+            new FhSettingToggle("wakka",   true),
+            new FhSettingToggle("lulu",    true),
+            new FhSettingToggle("rikku",   true),
+            new FhSettingToggle("seymour", true),
+        ];
+
+        public FhSetting get_settings() {
+            return new FhSettingsCategory("party_wide_ap", [
+                enable,
+                bypass_no_ap,
+                new FhSettingsCategory("characters", character_toggles),
+            ]);
+        }
+    }
+
     internal static readonly PartyWideApSettings settings = new();
 
     public override bool init(FhModContext mod_context, FileStream global_state_file) {
@@ -54,15 +55,16 @@ public unsafe sealed class PartyWideApModule : FhModule {
         "lchb07_00", // Vouivre (Auron)
         "lchb07_01", // Garuda
         "mihn00_50", // Piercing Tutorial
-        "mihn00_60", // Belgemine's Ifrit
+        "mihn00_60", // Belgemine's Ifrit (Mi'ihen Highroad)
         "kino03_10", // Sinspawn Gui 2
-        "genk00_40", // Belgemine's Ixion
+        "genk00_40", // Belgemine's Ixion (Moonflow)
         "genk09_00", // Extractor
         "genk16_50", // Steal Tutorial
         "hiku15_00", // Evrae
         "bvyt09_10", // Isaaru's Ifrit
         "bvyt09_11", // Isaaru's Valefor
         "bvyt09_12", // Isaaru's Bahamut
+        "nagi00_40", // Belgemine's Shiva (Calm Lands)
         "lmyt01_00", // Belgemine's Valefor
         "lmyt01_01", // Belgemine's Ifrit
         "lmyt01_02", // Belgemine's Ixion
@@ -71,46 +73,41 @@ public unsafe sealed class PartyWideApModule : FhModule {
         "lmyt01_05", // Belgemine's Yojimbo
         "lmyt01_06", // Belgemine's Anima
         "lmyt01_07", // Belgemine's Magus Sisters
-        "nagi00_40", // Belgemine's Shiva
         "mtgz01_10", // Biran & Yenke
     ];
 
-    /// <summary>
-    ///     Allows all party members to receive AP, regardless of participation.
-    ///     Characters will not receive AP if they are Dead, Petrified, or Ejected.
-    /// </summary>
-    uint h_MsApUp(int ply_id, Chr* ply, int ap_to_gain, uint param_4) {
-        int ap;
-        uint limited_ap;
-        uint gil_mult;
-        AutoAbilityEffectsMap a_abi;
-
+    [UnmanagedCallConv(CallConvs = [ typeof(CallConvCdecl) ])]
+    private static uint h_MsApUp(int ply_id, Chr* ply, int ap_to_gain, uint param_4) {
         string encounter = Marshal.PtrToStringAnsi((nint)(&Globals.Battle.btl->field_name))!;
 
+        FhSettingToggle? ply_setting =
+            ply_id < 8 && settings.character_toggles[ply_id] is FhSettingToggle toggle
+                ? toggle
+                : null;
+
         if (!settings.enable.get()
-         || ply_id < 8 && !settings.character_toggles[ply_id].get()
-         || restricted_encounters.Contains(encounter)
+            || ply_setting != null && !ply_setting.get()
+            || restricted_encounters.Contains(encounter)
         ) {
             return FFX.FhCall.MsApUp.chain_from(h_MsApUp).fnptr!(ply_id, ply, ap_to_gain, param_4);
         }
 
         // If not in party, return early
-        if (!Globals.save_data->ply_saves[ply_id].join
-         || !Globals.save_data->ply_saves[ply_id].joined
+        if (   !Globals.save_data->ply_saves[ply_id].join
+            || !Globals.save_data->ply_saves[ply_id].joined
         ) {
             return param_4;
         }
 
-        a_abi = ply->ram.auto_ability_effects;
-        ap    = a_abi.has_no_ap && !settings.bypass_no_ap.get() ? 0 : ap_to_gain;
+        AutoAbilityEffectsMap a_abi = ply->ram.auto_ability_effects;
+
+        int ap = a_abi.has_no_ap && !settings.bypass_no_ap.get()
+            ? 0
+            : ap_to_gain;
 
         // Assume normal behaviour for Gillionaire
-        if (ply->in_battle == 1 && ply->stat_death == 0) {
-            gil_mult = param_4;
-            if (a_abi.has_gillionaire) {
-                gil_mult = 2;
-            }
-            param_4 = gil_mult;
+        if (ply->in_battle == 1 && ply->stat_death == 0 && a_abi.has_gillionaire) {
+            param_4 = 2;
         }
 
         if (ply_id < 8) {
@@ -125,8 +122,9 @@ public unsafe sealed class PartyWideApModule : FhModule {
             ap *= 2;
         }
 
-        limited_ap = uint.Clamp((uint)(Globals.Battle.reward_data->get_ap_temp[ply_id] + ap), 0, 999999999);
-        Globals.Battle.reward_data->get_ap_temp[ply_id] = limited_ap;
+        long limited_ap = long.Clamp(Globals.Battle.reward_data->get_ap_temp[ply_id] + ap, 0, 999999999);
+        Globals.Battle.reward_data->get_ap_temp[ply_id] = (uint)limited_ap;
+
         return param_4;
     }
 }

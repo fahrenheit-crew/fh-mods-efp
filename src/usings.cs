@@ -5,10 +5,11 @@
  * 'global using' are project-scoped. They do not leak outside of your mod's source.
  */
 
+global using System;
 global using System.Collections.Generic;
 global using System.IO;
+global using System.Runtime.CompilerServices;
 global using System.Runtime.InteropServices;
-global using System.Linq;
 
 global using Hexa.NET.ImGui;
 
