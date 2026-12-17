@@ -76,7 +76,8 @@ public unsafe sealed class PartyWideApModule : FhModule {
     ];
 
     /// <summary>
-    ///     Allows all party members to receive AP, regardless of participation or status.
+    ///     Allows all party members to receive AP, regardless of participation.
+    ///     Characters will not receive AP if they are Dead, Petrified, or Ejected.
     /// </summary>
     uint h_MsApUp(int ply_id, Chr* ply, int ap_to_gain, uint param_4) {
         int ap;
@@ -100,25 +101,30 @@ public unsafe sealed class PartyWideApModule : FhModule {
             return param_4;
         }
 
-        if (ply_id < 8) {
-            Globals.Battle.reward_data->in_battle[ply_id] = true;
-            Globals.Battle.reward_data->shared_ap[ply_id] = true;
-        }
         a_abi = ply->ram.auto_ability_effects;
-        ap = (a_abi.has_no_ap && !settings.bypass_no_ap.get()) ? 0 : ap_to_gain;
-        if (ply->stat_death == 0) {
+        ap    = a_abi.has_no_ap && !settings.bypass_no_ap.get() ? 0 : ap_to_gain;
+
+        // Assume normal behaviour for Gillionaire
+        if (ply->in_battle == 1 && ply->stat_death == 0) {
             gil_mult = 2;
             if (a_abi.has_gillionaire) {
                 gil_mult = param_4;
             }
             param_4 = gil_mult;
-            if (a_abi.has_triple_ap) {
-                ap *= 3;
-            }
-            else if (a_abi.has_double_ap) {
-                ap *= 2;
-            }
         }
+
+        if (ply_id < 8) {
+            Globals.Battle.reward_data->in_battle[ply_id] = true;
+            Globals.Battle.reward_data->shared_ap[ply_id] = true;
+        }
+
+        if (a_abi.has_triple_ap) {
+            ap *= 3;
+        }
+        else if (a_abi.has_double_ap) {
+            ap *= 2;
+        }
+
         limited_ap = uint.Clamp((uint)(Globals.Battle.reward_data->get_ap_temp[ply_id] + ap), 0, 999999999);
         Globals.Battle.reward_data->get_ap_temp[ply_id] = limited_ap;
         return param_4;
