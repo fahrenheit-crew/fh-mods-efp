@@ -106,9 +106,9 @@ public unsafe sealed class PartyWideApModule : FhModule {
 
         // Assume normal behaviour for Gillionaire
         if (ply->in_battle == 1 && ply->stat_death == 0) {
-            gil_mult = 2;
+            gil_mult = param_4;
             if (a_abi.has_gillionaire) {
-                gil_mult = param_4;
+                gil_mult = 2;
             }
             param_4 = gil_mult;
         }
