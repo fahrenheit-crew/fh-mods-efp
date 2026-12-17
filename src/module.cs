@@ -13,6 +13,7 @@ public class EfpSettings : FhSettingProvider<EfpModule> {
                 // Add your patches here like so: `patches.patch_name.get_settings()`
             ]),
             new FhSettingsCategory("patches", [
+                PartyWideApModule.settings.get_settings(),
                 // Add your patches here like so: `patches.patch_name.get_settings()`
             ]),
         ];
@@ -25,9 +26,9 @@ public class EfpSettings : FhSettingProvider<EfpModule> {
 
 [FhLoad(FhGameId.FFX)]
 public class EfpModule : FhModule {
-    private readonly EfpSettings _settings = new();
-
-    public EfpModule() { }
+    public EfpModule() {
+        _ = new EfpSettings();
+    }
 
     public override bool init(FhModContext context, FileStream global_state) {
         return true;
