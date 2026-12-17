@@ -1,0 +1,43 @@
+{
+  "settings.name": "Extra Fixes and Patches",
+  "settings.desc": "A collection of essential fixes and patches",
+
+  "settings.patches.name": "Patches",
+  "settings.patches.desc": "Changes to vanilla behavior",
+
+  "settings.patches.party_wide_ap.name": "Party-Wide AP",
+  "settings.patches.party_wide_ap.desc": "Share gained AP between the entire party",
+
+  "settings.patches.party_wide_ap.enable.name": "Enable",
+  "settings.patches.party_wide_ap.enable.desc": "Enable AP sharing",
+
+  "settings.patches.party_wide_ap.bypass_no_ap.name": "Bypass No AP",
+  "settings.patches.party_wide_ap.bypass_no_ap.desc": "Share AP even with characters equipped with the No AP auto-ability",
+
+  "settings.patches.party_wide_ap.characters.name": "Characters",
+  "settings.patches.party_wide_ap.characters.desc": "Configure AP sharing for individual characters",
+
+  "settings.patches.party_wide_ap.characters.tidus.name": "Tidus",
+  "settings.patches.party_wide_ap.characters.tidus.desc": "Enable AP sharing for Tidus",
+
+  "settings.patches.party_wide_ap.characters.yuna.name": "Yuna",
+  "settings.patches.party_wide_ap.characters.yuna.desc": "Enable AP sharing for Yuna",
+
+  "settings.patches.party_wide_ap.characters.auron.name": "Auron",
+  "settings.patches.party_wide_ap.characters.auron.desc": "Enable AP sharing for Auron",
+
+  "settings.patches.party_wide_ap.characters.kimahri.name": "Kimahri",
+  "settings.patches.party_wide_ap.characters.kimahri.desc": "Enable AP sharing for Kimahri",
+
+  "settings.patches.party_wide_ap.characters.wakka.name": "Wakka",
+  "settings.patches.party_wide_ap.characters.wakka.desc": "Enable AP sharing for Wakka",
+
+  "settings.patches.party_wide_ap.characters.lulu.name": "Lulu",
+  "settings.patches.party_wide_ap.characters.lulu.desc": "Enable AP sharing for Lulu",
+
+  "settings.patches.party_wide_ap.characters.rikku.name": "Rikku",
+  "settings.patches.party_wide_ap.characters.rikku.desc": "Enable AP sharing for Rikku",
+
+  "settings.patches.party_wide_ap.characters.seymour.name": "Seymour",
+  "settings.patches.party_wide_ap.characters.seymour.desc": "Enable AP sharing for Seymour"
+}
