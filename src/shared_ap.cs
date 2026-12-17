@@ -5,13 +5,12 @@
 
 namespace Fahrenheit.Mods.EFP;
 
-/// <summary>
-///     Allows all party members to receive AP, regardless of participation.
-///     Characters will not receive AP if they are Dead, Petrified, or Ejected.
-/// </summary>
+/// <summary>Allows all party members to receive AP, regardless of participation.</summary>
+/// <remarks>Characters will not receive AP if they are Dead, Petrified, or Ejected.</remarks>
 [FhLoad(FhGameId.FFX)]
 public unsafe sealed class PartyWideApModule : FhModule {
-    internal sealed class PartyWideApSettings {
+
+    internal sealed class Settings {
         public readonly FhSettingToggle enable       = new("enable",       false);
         public readonly FhSettingToggle bypass_no_ap = new("bypass_no_ap", false);
 
@@ -35,13 +34,9 @@ public unsafe sealed class PartyWideApModule : FhModule {
         }
     }
 
-    internal static readonly PartyWideApSettings settings = new();
+    internal static readonly Settings settings = new();
 
-    public override bool init(FhModContext mod_context, FileStream global_state_file) {
-        return FFX.FhCall.MsApUp.hook(this, h_MsApUp);
-    }
-
-    public static string[] restricted_encounters = [
+    private static readonly string[] restricted_encounters = [
         "bsil07_50", // Proficiency Tutorial (Tidus & Wakka)
         "bsil07_51", // Element Tutorial
         "bsil04_00", // Kimahri
@@ -76,9 +71,13 @@ public unsafe sealed class PartyWideApModule : FhModule {
         "mtgz01_10", // Biran & Yenke
     ];
 
+    public override bool init(FhModContext mod_context, FileStream global_state_file) {
+        return FFX.FhCall.MsApUp.hook(this, h_MsApUp);
+    }
+
     [UnmanagedCallConv(CallConvs = [ typeof(CallConvCdecl) ])]
     private static uint h_MsApUp(int ply_id, Chr* ply, int ap_to_gain, uint param_4) {
-        string encounter = Marshal.PtrToStringAnsi((nint)(&Globals.Battle.btl->field_name))!;
+        string? encounter = Marshal.PtrToStringAnsi((nint)(&Globals.Battle.btl->field_name));
 
         FhSettingToggle? ply_setting =
             ply_id < 8 && settings.character_toggles[ply_id] is FhSettingToggle toggle
@@ -87,7 +86,7 @@ public unsafe sealed class PartyWideApModule : FhModule {
 
         if (!settings.enable.get()
             || ply_setting != null && !ply_setting.get()
-            || restricted_encounters.Contains(encounter)
+            || encounter   != null && restricted_encounters.Contains(encounter)
         ) {
             return FFX.FhCall.MsApUp.chain_from(h_MsApUp).fnptr!(ply_id, ply, ap_to_gain, param_4);
         }
