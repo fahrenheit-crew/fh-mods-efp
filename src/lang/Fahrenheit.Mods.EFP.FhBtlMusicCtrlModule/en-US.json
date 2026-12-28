@@ -1,0 +1,10 @@
+{
+    "settings.name": "Battle Music",
+    "settings.desc": "Controls whether parts of the battle soundtrack play.",
+
+    "settings.play_btl.name": "Battle",
+    "settings.play_btl.desc": "Whether battle music should play on battle start.",
+
+    "settings.play_fanfare.name": "Fanfare",
+    "settings.play_fanfare.desc": "Whether fanfare should play on battle end."
+}
