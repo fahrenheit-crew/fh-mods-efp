@@ -37,16 +37,16 @@ public unsafe sealed class PartyWideApModule : FhModule {
     internal static readonly Settings settings = new();
 
     private static readonly string[] restricted_encounters = [
-        "bsil07_50", // Proficiency Tutorial (Tidus & Wakka)
+        "bsil07_50", // Proficiency Tutorial
         "bsil07_51", // Element Tutorial
         "bsil04_00", // Kimahri
         "slik02_01", // Sinspawn Echuilles
-        "klyt00_50", // Sinspawn Geneaux
-        "lchb02_00", // Worker Machina
-        "lchb03_00", // Worker Machina
-        "lchb04_00", // Worker Machina
+        "klyt00_50", // Lancet Tutorial
+        "lchb02_00", // Al Bhed Machina
+        "lchb03_00", // Al Bhed Machina
+        "lchb04_00", // Al Bhed Machina
         "cdsp02_00", // Oblitzerator
-        "lchb08_00", // Sahagins
+        "lchb08_00", // Blitz Sahagins
         "lchb07_00", // Vouivre (Auron)
         "lchb07_01", // Garuda
         "mihn00_50", // Piercing Tutorial
@@ -55,7 +55,6 @@ public unsafe sealed class PartyWideApModule : FhModule {
         "genk00_40", // Belgemine's Ixion (Moonflow)
         "genk09_00", // Extractor
         "genk16_50", // Steal Tutorial
-        "hiku15_00", // Evrae
         "bvyt09_10", // Isaaru's Ifrit
         "bvyt09_11", // Isaaru's Valefor
         "bvyt09_12", // Isaaru's Bahamut
