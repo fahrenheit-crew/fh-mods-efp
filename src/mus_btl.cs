@@ -44,9 +44,10 @@ public unsafe sealed class FhBtlMusicCtrlModule : FhModule {
 
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
     private uint h_862470(uint* out_u4) {
-        FhUtil.set_at(FhUtil.select(0xF26BDD, 0xD93A32, 0xD93A32), settings.play_btl.get()
-            ? 1U
-            : 0U);
+        FhUtil.set_at(
+            FhUtil.select(0xF26BDD, 0xD93A32, 0xD93A32),
+            settings.play_btl.get() ? 1U : 0U
+        );
 
         return FUN_00862470_0071CA80.chain_from(h_862470).fnptr!(out_u4);
     }

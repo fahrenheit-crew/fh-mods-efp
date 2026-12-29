@@ -6,13 +6,13 @@
   "settings.patches.desc": "Changes to vanilla behavior",
 
   "settings.patches.btl_music.name": "Battle Music",
-  "settings.patches.btl_music.desc": "Controls whether parts of the battle soundtrack play.",
+  "settings.patches.btl_music.desc": "Controls whether parts of the battle soundtrack should play.",
 
-  "settings.patches.btl_music.play_btl.name": "Battle",
-  "settings.patches.btl_music.play_btl.desc": "Whether battle music should play on battle start.",
+  "settings.patches.btl_music.play_btl.name": "Random Battle Music",
+  "settings.patches.btl_music.play_btl.desc": "Whether battle music should play during random battles.",
 
-  "settings.patches.btl_music.play_fanfare.name": "Fanfare",
-  "settings.patches.btl_music.play_fanfare.desc": "Whether fanfare should play on battle end.",
+  "settings.patches.btl_music.play_fanfare.name": "Victory Fanfare",
+  "settings.patches.btl_music.play_fanfare.desc": "Whether the victory fanfare should play when battle ends.",
 
   "settings.patches.party_wide_ap.name": "Party-Wide AP",
   "settings.patches.party_wide_ap.desc": "Share gained AP between the entire party",
