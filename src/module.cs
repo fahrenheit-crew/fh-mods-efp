@@ -13,7 +13,8 @@ public class EfpSettings : FhSettingProvider<EfpModule> {
                 // Add your patches here like so: `patches.patch_name.get_settings()`
             ]),
             new FhSettingsCategory("patches", [
-                PartyWideApModule.settings.get_settings(),
+                FhBtlMusicCtrlModule.settings.get_settings(),
+                PartyWideApModule   .settings.get_settings(),
                 // Add your patches here like so: `patches.patch_name.get_settings()`
             ]),
         ];
